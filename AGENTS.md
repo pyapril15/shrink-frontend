@@ -48,6 +48,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Do **not** use `Disallow` in `src/app/robots.ts` as a substitute for `noindex`; keep private/utility pages crawlable with `robots: { index: false, follow: false }` (`/login`, `/dashboard`, `/dashboard/links/[shortCode]`, `/not-found`) and `X-Robots-Tag: noindex, nofollow` on `/auth/callback`.
 - Keep `src/app/sitemap.ts` limited to canonical HTTP 200 indexable URLs (`https://shrink.praveenyadav.in/`) with a stable `lastModified` date (never `new Date()`). See `docs/SEO.md`.
 
+### Ecosystem & Release Docs
+- Frontend `v1.0.0` (`https://shrink.praveenyadav.in`) pairs with `shrink-api` `v1.0.0` (`https://s.praveenyadav.in`, `https://github.com/pyapril15/shrink-api`). Never reintroduce legacy `shrink-edge-api` or `shrinkapi.praveenyadav.in` URLs (the `ShrinkApiError` class name is intentional).
+- Reference docs: `docs/ARCHITECTURE.md`, `docs/SEO.md`, `docs/SECURITY.md`, `docs/PERFORMANCE.md`, and `docs/PROJECT_STATUS.md`.
+
 ### Verification Commands
 ```bash
 npm run lint

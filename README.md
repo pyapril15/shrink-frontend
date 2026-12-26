@@ -151,9 +151,11 @@ Short redirects resolve directly at `https://s.praveenyadav.in/{short_code}`.
 
 ## Documentation
 
-- [Technical SEO, Crawlability & Indexability](docs/SEO.md) — `robots.txt` vs `noindex`, sitemap stability, canonical rules, and `X-Robots-Tag`.
+- [System Architecture (v1.0.0)](docs/ARCHITECTURE.md) — Split-domain Pattern A setup, `src/proxy.ts` routing/auth flow, and Zod-validated module map.
+- [Technical SEO, Crawlability & Indexability](docs/SEO.md) — `robots.txt` vs `noindex`, sitemap stability, canonical rules, JSON-LD, and `X-Robots-Tag`.
 - [Frontend Security Headers, CSP & API Error Contract](docs/SECURITY.md) — HTTP headers, CSP directives, `401`/`409`/`413`/`429` resilience, and XSS/redirect guards.
 - [Core Web Vitals & Performance](docs/PERFORMANCE.md) — LCP/INP/CLS targets, Server Component boundaries, font/image discipline, and bundle hygiene.
+- [Project Status & Release Readiness](docs/PROJECT_STATUS.md) — Completed v1.0.0 features, verified checks, and optional follow-up asset polish.
 
 ## License
 
