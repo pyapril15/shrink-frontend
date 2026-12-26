@@ -11,6 +11,10 @@ export async function generateMetadata({
   const { shortCode } = await params;
   return {
     title: `/${decodeURIComponent(shortCode)} Analytics`,
+    robots: {
+      index: false,
+      follow: false,
+    },
   };
 }
 

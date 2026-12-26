@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { CopyCommandBar } from "@/components/landing/copy-command-bar";
@@ -31,6 +32,12 @@ import {
 import { factualMetrics } from "@/data/static/metrics";
 import { getSupabaseEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const heroCurlCommand = heroContent.quickCommand;
 

@@ -9,6 +9,10 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = {
   title: "Sign in",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 interface LoginPageProps {

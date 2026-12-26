@@ -6,6 +6,7 @@ const softwareApplicationJsonLd = {
   name: siteConfig.name,
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Web",
+  softwareVersion: "1.0.0",
   url: siteConfig.url,
   description: siteConfig.description,
   author: {

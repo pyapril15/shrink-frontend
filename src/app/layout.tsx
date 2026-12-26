@@ -32,9 +32,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.githubUrl }],
   creator: `${siteConfig.author.name} (${siteConfig.author.handle})`,
-  alternates: {
-    canonical: "/",
-  },
   manifest: siteConfig.assets.manifest,
   icons: {
     icon: [

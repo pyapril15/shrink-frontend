@@ -43,6 +43,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Preserve accessibility attributes: skip link, landmarks, `aria-live="polite"` on copy feedback, `aria-expanded` / `aria-controls` on mobile nav, and Arrow/Home/End keyboard navigation on code tabs.
 - Brand assets live in `public/favicon/` and `public/og-image.png`. Use `/favicon/favicon-96x96.png` (4.8 KB) for in-UI `<img>` marks rather than `/favicon/favicon.svg` (6.86 MB embedded PNG).
 
+### SEO, Crawlability & Indexability Rules
+- Keep `metadataBase` in `src/app/layout.tsx`, and declare `alternates: { canonical: ... }` on **each indexable page** (`src/app/page.tsx`), never globally in `layout.tsx`.
+- Do **not** use `Disallow` in `src/app/robots.ts` as a substitute for `noindex`; keep private/utility pages crawlable with `robots: { index: false, follow: false }` (`/login`, `/dashboard`, `/dashboard/links/[shortCode]`, `/not-found`) and `X-Robots-Tag: noindex, nofollow` on `/auth/callback`.
+- Keep `src/app/sitemap.ts` limited to canonical HTTP 200 indexable URLs (`https://shrink.praveenyadav.in/`) with a stable `lastModified` date (never `new Date()`). See `docs/SEO.md`.
+
 ### Verification Commands
 ```bash
 npm run lint

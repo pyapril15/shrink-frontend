@@ -17,19 +17,92 @@ export class ShrinkApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly requestId: string;
+  readonly retryAfterSeconds: number | null;
 
   constructor(params: {
     message: string;
     status: number;
     code?: string;
     requestId?: string;
+    retryAfterSeconds?: number | null;
   }) {
     super(params.message);
     this.name = "ShrinkApiError";
     this.status = params.status;
     this.code = params.code ?? "API_ERROR";
     this.requestId = params.requestId ?? "";
+    this.retryAfterSeconds = params.retryAfterSeconds ?? null;
   }
+}
+
+function parseRetryAfterHeader(headerValue: string | null): number | null {
+  if (!headerValue) {
+    return null;
+  }
+  const trimmed = headerValue.trim();
+  const parsedSeconds = Number(trimmed);
+  if (Number.isFinite(parsedSeconds) && parsedSeconds > 0) {
+    return Math.ceil(parsedSeconds);
+  }
+  const parsedDate = Date.parse(trimmed);
+  if (!Number.isNaN(parsedDate)) {
+    const deltaSeconds = Math.ceil((parsedDate - Date.now()) / 1000);
+    return deltaSeconds > 0 ? deltaSeconds : null;
+  }
+  return null;
+}
+
+function formatKnownApiErrorMessage(params: {
+  status: number;
+  code: string;
+  message?: string;
+  retryAfterSeconds: number | null;
+}): string {
+  const { status, code, message, retryAfterSeconds } = params;
+  const normalizedCode = code.toLowerCase();
+
+  if (status === 429 || normalizedCode === "rate_limit_exceeded") {
+    if (retryAfterSeconds !== null) {
+      return `Too many requests. Please wait ${retryAfterSeconds} second${retryAfterSeconds === 1 ? "" : "s"} and try again.`;
+    }
+    return (
+      message || "Too many requests. Please wait a moment and try again."
+    );
+  }
+
+  if (status === 413 || normalizedCode === "payload_too_large") {
+    return message || "The request payload is too large.";
+  }
+
+  if (normalizedCode === "reserved_alias") {
+    return (
+      message ||
+      "That custom alias is reserved by Shrink. Please choose another alias."
+    );
+  }
+
+  if (normalizedCode === "alias_taken") {
+    return (
+      message ||
+      "That custom alias is already in use. Please choose another alias."
+    );
+  }
+
+  if (message) {
+    return message;
+  }
+
+  if (status === 401) {
+    return "Your session is no longer valid. Please sign in again.";
+  }
+  if (status === 404) {
+    return "The requested short link could not be found.";
+  }
+  if (status === 409) {
+    return "This alias conflicts with an existing or reserved short code.";
+  }
+
+  return `Request failed with status ${status}.`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -111,28 +184,38 @@ export async function requestJson<TResponse>(
   }
 
   if (!response.ok) {
+    const retryAfterSeconds = parseRetryAfterHeader(
+      response.headers.get("retry-after")
+    );
     const parsedError = apiErrorEnvelopeSchema.safeParse(parsedBody);
+
     if (parsedError.success) {
+      const code = parsedError.data.error.code || `HTTP_${response.status}`;
       throw new ShrinkApiError({
-        message: parsedError.data.error.message,
+        message: formatKnownApiErrorMessage({
+          status: response.status,
+          code,
+          message: parsedError.data.error.message,
+          retryAfterSeconds,
+        }),
         status: response.status,
-        code: parsedError.data.error.code || `HTTP_${response.status}`,
+        code,
         requestId: parsedError.data.error.request_id,
+        retryAfterSeconds,
       });
     }
 
-    const fallbackMessage =
-      response.status === 401
-        ? "Your session is no longer valid. Please sign in again."
-        : response.status === 404
-          ? "The requested short link could not be found."
-          : `Request failed with status ${response.status}.`;
-
+    const code = `HTTP_${response.status}`;
     throw new ShrinkApiError({
-      message: fallbackMessage,
+      message: formatKnownApiErrorMessage({
+        status: response.status,
+        code,
+        retryAfterSeconds,
+      }),
       status: response.status,
-      code: `HTTP_${response.status}`,
+      code,
       requestId: response.headers.get("x-request-id") ?? "",
+      retryAfterSeconds,
     });
   }
 

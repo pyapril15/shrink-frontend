@@ -38,11 +38,12 @@ src/
 │   ├── layout.tsx                         # Geist + JetBrains Mono, metadata, ThemeProvider
 │   ├── globals.css                        # Tailwind v4 tokens, thin scrollbars, keyframes
 │   ├── loading.tsx                        # Branded global ProgressLoader
-│   ├── not-found.tsx                      # Branded 404 recovery page
+│   ├── not-found.tsx                      # Branded 404 fallback page
+│   ├── not-found/page.tsx                 # Content-negotiated /not-found?code=&reason=expired handler
 │   ├── error.tsx                          # Client error boundary with retry + digest
 │   ├── page.tsx                           # Server Component landing page
 │   ├── robots.ts                          # Crawling rules pointing to sitemap.xml
-│   ├── sitemap.ts                         # Canonical public routes (/, /login)
+│   ├── sitemap.ts                         # Canonical indexable routes only (/) with stable lastModified
 │   ├── login/page.tsx                     # Email/password + Google OAuth sign-in/sign-up
 │   ├── auth/callback/route.ts             # Supabase Auth code exchange
 │   └── dashboard/
@@ -147,6 +148,10 @@ All `/api/v1/*` requests run through `src/lib/api.ts`, attach `Authorization: Be
 | `GET` | `/api/v1/urls/{short_code}/stats` | Bearer JWT | Fetch total clicks, unique visitors, daily clicks, and top referrers |
 
 Short redirects resolve directly at `https://s.praveenyadav.in/{short_code}`.
+
+## Documentation
+
+- [Technical SEO, Crawlability & Indexability](docs/SEO.md) — `robots.txt` vs `noindex`, sitemap stability, canonical rules, and `X-Robots-Tag`.
 
 ## License
 

@@ -1,15 +1,17 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/login"],
-        disallow: ["/dashboard", "/dashboard/*", "/auth/*"],
+        allow: "/",
+        // Do not disallow /dashboard, /login, or /not-found here so crawlers
+        // can inspect their explicit `noindex, nofollow` directives.
       },
     ],
-    sitemap: "https://shrink.praveenyadav.in/sitemap.xml",
-    host: "https://shrink.praveenyadav.in",
+    sitemap: `${siteConfig.url}/sitemap.xml`,
+    host: siteConfig.url,
   };
 }
