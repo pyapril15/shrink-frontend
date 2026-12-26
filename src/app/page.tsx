@@ -34,8 +34,35 @@ import { getSupabaseEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "Shrink — Developer URL Shortener & Privacy-First Analytics",
+  },
+  description: siteConfig.description,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: "Shrink — Developer URL Shortener & Privacy-First Analytics",
+    description: siteConfig.description,
+    images: [
+      {
+        url: siteConfig.assets.ogImage,
+        width: 1570,
+        height: 557,
+        alt: "Shrink — URL shortener and privacy-first analytics API",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shrink — Developer URL Shortener & Privacy-First Analytics",
+    description: siteConfig.description,
+    creator: siteConfig.author.handle,
+    images: [siteConfig.assets.ogImage],
   },
 };
 

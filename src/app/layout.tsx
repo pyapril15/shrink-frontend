@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: "Shrink — Developer URL Shortener & Privacy-First Analytics",
-    template: "%s · Shrink",
+    template: "%s | Shrink",
   },
   description: siteConfig.description,
   keywords: [
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.assets.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Shrink — URL Shortener & Analytics API",
+        width: 1570,
+        height: 557,
+        alt: "Shrink — URL shortener and privacy-first analytics API",
       },
     ],
   },

@@ -9,8 +9,10 @@ export async function generateMetadata({
   params,
 }: LinkAnalyticsPageProps): Promise<Metadata> {
   const { shortCode } = await params;
+  const decodedShortCode = decodeURIComponent(shortCode);
   return {
-    title: `/${decodeURIComponent(shortCode)} Analytics`,
+    title: `/${decodedShortCode} Analytics`,
+    description: `Inspect total clicks, unique visitors, daily traffic, and top referrers for /${decodedShortCode}.`,
     robots: {
       index: false,
       follow: false,

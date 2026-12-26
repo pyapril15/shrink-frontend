@@ -10,7 +10,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
     <span className="inline-flex items-center gap-2.5 select-none">
       <Image
         src={siteConfig.assets.logoIcon}
-        alt={siteConfig.name}
+        alt={compact ? siteConfig.name : ""}
         width={28}
         height={28}
         priority

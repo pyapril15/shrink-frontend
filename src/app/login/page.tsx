@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -7,8 +8,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { getSupabaseEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Sign in",
+  description:
+    "Sign in or create a Shrink account to manage short links and privacy-first analytics.",
   robots: {
     index: false,
     follow: false,

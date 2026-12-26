@@ -34,7 +34,7 @@ export default async function ShortLinkNotFoundPage({
   const isExpired = reason === "expired";
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center text-slate-900 dark:bg-slate-950 dark:text-slate-50">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center text-slate-900 dark:bg-slate-950 dark:text-slate-50">
       <Link
         href="/"
         className="mb-8 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-400"
@@ -98,6 +98,6 @@ export default async function ShortLinkNotFoundPage({
           Open dashboard
         </Link>
       </div>
-    </div>
+    </main>
   );
 }
