@@ -13,7 +13,7 @@ interface SiteHeaderProps {
 const navLinks = siteConfig.navItems;
 
 function ShrinkBrandMark() {
-  return <BrandLogo />;
+  return <BrandLogo priority />;
 }
 
 export function SiteHeader({ isAuthenticated }: SiteHeaderProps) {

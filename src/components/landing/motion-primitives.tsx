@@ -15,12 +15,13 @@ const heroContainerVariants: Variants = {
 };
 
 const heroItemVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
+  // Keep above-the-fold hero content at opacity 1 on first paint for optimal LCP.
+  hidden: { opacity: 1, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.36,
       ease: smoothEase,
     },
   },
@@ -93,9 +94,9 @@ export function HeroCodeCardReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14, scale: 0.98 }}
+      initial={{ opacity: 1, y: 10, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.5, delay: 0.12, ease: smoothEase }}
+      transition={{ duration: 0.42, ease: smoothEase }}
       className={className}
     >
       {children}

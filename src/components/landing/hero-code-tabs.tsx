@@ -112,7 +112,7 @@ export function HeroCodeTabs() {
         })}
       </div>
 
-      <div className="min-h-[256px] overflow-x-auto p-4 text-start sm:p-5">
+      <div className="min-h-[376px] overflow-x-auto p-4 text-start sm:p-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={selectedKey}

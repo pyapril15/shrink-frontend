@@ -3,9 +3,13 @@ import { siteConfig } from "@/config/site";
 
 interface BrandLogoProps {
   compact?: boolean;
+  priority?: boolean;
 }
 
-export function BrandLogo({ compact = false }: BrandLogoProps) {
+export function BrandLogo({
+  compact = false,
+  priority = false,
+}: BrandLogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <Image
@@ -13,7 +17,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
         alt={compact ? siteConfig.name : ""}
         width={28}
         height={28}
-        priority
+        priority={priority}
         className="h-7 w-7 shrink-0 rounded-lg object-cover ring-1 ring-slate-200/80 dark:ring-white/10"
       />
       {!compact && (

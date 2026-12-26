@@ -153,6 +153,7 @@ Short redirects resolve directly at `https://s.praveenyadav.in/{short_code}`.
 
 - [Technical SEO, Crawlability & Indexability](docs/SEO.md) — `robots.txt` vs `noindex`, sitemap stability, canonical rules, and `X-Robots-Tag`.
 - [Frontend Security Headers, CSP & API Error Contract](docs/SECURITY.md) — HTTP headers, CSP directives, `401`/`409`/`413`/`429` resilience, and XSS/redirect guards.
+- [Core Web Vitals & Performance](docs/PERFORMANCE.md) — LCP/INP/CLS targets, Server Component boundaries, font/image discipline, and bundle hygiene.
 
 ## License
 
