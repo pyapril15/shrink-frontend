@@ -40,7 +40,7 @@ export function CreateLinkCard({ onCreated }: CreateLinkCardProps) {
     try {
       return new URL(getApiBaseUrl()).host;
     } catch {
-      return "shrinkapi.praveenyadav.in";
+      return "s.praveenyadav.in";
     }
   })();
 

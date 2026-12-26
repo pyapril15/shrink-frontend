@@ -5,8 +5,8 @@
 I built **Shrink** as a fast, privacy-first URL shortener and click analytics dashboard for developers who want clean short links without cookie banners, raw IP storage, or bloated marketing tools. This repository is the Next.js frontend deployed on Vercel, connected to my FastAPI + Supabase backend.
 
 - **Live Frontend:** [https://shrink.praveenyadav.in](https://shrink.praveenyadav.in)
-- **Live API:** [https://shrinkapi.praveenyadav.in](https://shrinkapi.praveenyadav.in) ([`/livez`](https://shrinkapi.praveenyadav.in/livez) · [`/readyz`](https://shrinkapi.praveenyadav.in/readyz))
-- **Backend Repo:** [github.com/pyapril15/shrink-edge-api](https://github.com/pyapril15/shrink-edge-api)
+- **Live API:** [https://s.praveenyadav.in](https://s.praveenyadav.in) ([`/livez`](https://s.praveenyadav.in/livez) · [`/readyz`](https://s.praveenyadav.in/readyz))
+- **Backend Repo:** [github.com/pyapril15/shrink-api](https://github.com/pyapril15/shrink-api)
 - **Portfolio:** [https://portfolio.praveenyadav.in](https://portfolio.praveenyadav.in)
 - **Author:** Praveen Yadav ([@pyapril15](https://github.com/pyapril15)) · praveen885127@gmail.com
 
@@ -108,7 +108,7 @@ src/
    ```bash
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
-   NEXT_PUBLIC_API_BASE_URL=https://shrinkapi.praveenyadav.in
+   NEXT_PUBLIC_API_BASE_URL=https://s.praveenyadav.in
    ```
 
    In your Supabase project, add `http://localhost:3000/auth/callback` and `https://shrink.praveenyadav.in/auth/callback` under **Authentication → URL Configuration → Redirect URLs**.
@@ -146,7 +146,7 @@ All `/api/v1/*` requests run through `src/lib/api.ts`, attach `Authorization: Be
 | `DELETE` | `/api/v1/urls/{short_code}` | Bearer JWT | Delete a short link |
 | `GET` | `/api/v1/urls/{short_code}/stats` | Bearer JWT | Fetch total clicks, unique visitors, daily clicks, and top referrers |
 
-Short redirects resolve directly at `https://shrinkapi.praveenyadav.in/{short_code}`.
+Short redirects resolve directly at `https://s.praveenyadav.in/{short_code}`.
 
 ## License
 

@@ -307,7 +307,7 @@ export default async function LandingPage() {
                       </span>
                       <span className="text-pink-300">const</span> base ={" "}
                       <span className="text-emerald-300">
-                        &apos;https://shrinkapi.praveenyadav.in&apos;
+                        &apos;https://s.praveenyadav.in&apos;
                       </span>
                     </span>
                     <span className="block px-4">
@@ -707,7 +707,7 @@ export default async function LandingPage() {
                   </li>
                   <li>
                     <a
-                      href="https://shrinkapi.praveenyadav.in/readyz"
+                      href="https://s.praveenyadav.in/readyz"
                       target="_blank"
                       rel="noreferrer"
                       className="rounded-lg text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:text-slate-400 dark:hover:text-slate-50 dark:focus-visible:outline-teal-400"
@@ -717,7 +717,7 @@ export default async function LandingPage() {
                   </li>
                   <li>
                     <a
-                      href="https://github.com/pyapril15/shrink-edge-api"
+                      href="https://github.com/pyapril15/shrink-api"
                       target="_blank"
                       rel="noreferrer"
                       className="rounded-lg text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:text-slate-400 dark:hover:text-slate-50 dark:focus-visible:outline-teal-400"
@@ -747,12 +747,12 @@ export default async function LandingPage() {
                   </li>
                   <li>
                     <a
-                      href="https://shrinkapi.praveenyadav.in/livez"
+                      href="https://s.praveenyadav.in/livez"
                       target="_blank"
                       rel="noreferrer"
                       className="rounded-lg font-mono text-xs tabular-nums text-slate-600 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:text-slate-400 dark:hover:text-slate-50 dark:focus-visible:outline-teal-400"
                     >
-                      shrinkapi.praveenyadav.in
+                      s.praveenyadav.in
                     </a>
                   </li>
                 </ul>

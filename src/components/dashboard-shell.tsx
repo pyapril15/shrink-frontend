@@ -206,7 +206,7 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
           )}
 
           <a
-            href="https://shrinkapi.praveenyadav.in/readyz"
+            href="https://s.praveenyadav.in/readyz"
             target="_blank"
             rel="noreferrer"
             title={compact ? "API Status" : undefined}
@@ -408,7 +408,7 @@ export function DashboardShell({ userEmail, children }: DashboardShellProps) {
             <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row">
               <span>Shrink · shrink.praveenyadav.in</span>
               <span className="font-mono text-[11px]">
-                Redirects via shrinkapi.praveenyadav.in
+                Redirects via s.praveenyadav.in
               </span>
             </div>
           </footer>

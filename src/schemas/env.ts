@@ -32,7 +32,7 @@ export function getPublicEnv(): {
   return {
     supabaseUrl,
     supabasePublishableKey,
-    apiBaseUrl: (rawApiBaseUrl || "https://shrinkapi.praveenyadav.in").replace(
+    apiBaseUrl: (rawApiBaseUrl || "https://s.praveenyadav.in").replace(
       /\/+$/,
       ""
     ),

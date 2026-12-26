@@ -133,7 +133,7 @@ export function HeroCodeTabs() {
                   <span className="text-pink-300">await</span>{" "}
                   <span className="text-sky-300">fetch</span>(
                   <span className="text-emerald-300">
-                    &apos;https://shrinkapi.praveenyadav.in/api/v1/urls&apos;
+                    &apos;https://s.praveenyadav.in/api/v1/urls&apos;
                   </span>
                   , {"{"}
                   {"\n"}
@@ -195,7 +195,7 @@ export function HeroCodeTabs() {
                   {"\n"}
                   {"    "}
                   <span className="text-emerald-300">
-                    &quot;https://shrinkapi.praveenyadav.in/api/v1/urls&quot;
+                    &quot;https://s.praveenyadav.in/api/v1/urls&quot;
                   </span>
                   ,
                   {"\n"}
@@ -249,7 +249,7 @@ export function HeroCodeTabs() {
             {selectedKey === "curl" && (
               <pre className="font-mono text-[13px]/6 tabular-nums text-slate-100">
                 <code>
-                  curl -X POST https://shrinkapi.praveenyadav.in/api/v1/urls \
+                  curl -X POST https://s.praveenyadav.in/api/v1/urls \
                   {"\n"}
                   {"  "}-H{" "}
                   <span className="text-emerald-300">

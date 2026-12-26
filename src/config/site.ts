@@ -7,9 +7,9 @@ export const siteConfig: SiteConfig = siteConfigSchema.parse({
   description:
     "Precision-engineered URL shortener with custom aliases, auto-expiry, salted SHA-256 visitor privacy, and Supabase Row Level Security.",
   url: "https://shrink.praveenyadav.in",
-  apiBaseUrl: "https://shrinkapi.praveenyadav.in",
+  apiBaseUrl: "https://s.praveenyadav.in",
   portfolioUrl: "https://portfolio.praveenyadav.in",
-  repoUrl: "https://github.com/pyapril15/shrink-edge-api",
+  repoUrl: "https://github.com/pyapril15/shrink-api",
   author: {
     name: "Praveen Yadav",
     handle: "@pyapril15",
@@ -31,7 +31,7 @@ export const siteConfig: SiteConfig = siteConfigSchema.parse({
     { label: "API", href: "#api", external: false },
     {
       label: "GitHub",
-      href: "https://github.com/pyapril15/shrink-edge-api",
+      href: "https://github.com/pyapril15/shrink-api",
       external: true,
     },
   ],

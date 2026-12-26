@@ -13,7 +13,7 @@ export const heroContent = {
   headline: "Short links that arrive. Every time.",
   subtitle:
     "Create custom aliases, enforce expiration rules, and track salted-hash click analytics with zero tracking cookies.",
-  quickCommand: "curl -X POST https://shrinkapi.praveenyadav.in/api/v1/urls",
+  quickCommand: "curl -X POST https://s.praveenyadav.in/api/v1/urls",
   ctaHeadline: "Shorten your first link in seconds",
   ctaSubtitle:
     "Sign in with Supabase Auth, call the REST API or open the dashboard, and track clicks with zero tracking cookies.",
