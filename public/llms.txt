@@ -1,0 +1,21 @@
+# Shrink
+
+> Shrink is a developer-focused URL shortener and privacy-first click analytics platform built by Praveen Yadav (@pyapril15).
+
+Shrink uses a split-domain setup: the web dashboard is served at https://shrink.praveenyadav.in and the authenticated REST API plus short-link redirect service runs at https://s.praveenyadav.in.
+
+## Public Links
+
+- [Shrink Web App](https://shrink.praveenyadav.in/): Product overview and documentation landing page.
+- [Shrink API Liveness](https://s.praveenyadav.in/livez): Public liveness probe.
+- [Shrink API Readiness](https://s.praveenyadav.in/readyz): Public readiness probe checking database connectivity.
+- [Backend Repository](https://github.com/pyapril15/shrink-api): Source code for the FastAPI backend (`shrink-api` v1.0.0).
+- [Author Portfolio](https://portfolio.praveenyadav.in): Portfolio of Praveen Yadav.
+- [Author GitHub](https://github.com/pyapril15): GitHub profile for `@pyapril15`.
+
+## Key Facts
+
+- Short link redirects resolve directly at `https://s.praveenyadav.in/{short_code}`.
+- Unique visitors are counted via daily salted SHA-256 IP hashing in memory; raw IP addresses and tracking cookies are not stored.
+- Authenticated API endpoints (`/api/v1/*`) require a Supabase Auth Bearer JWT and enforce tenant isolation via Postgres Row Level Security (RLS).
+- Error responses use a structured JSON envelope: `{ "error": { "code", "message", "request_id" } }`.

@@ -19,9 +19,9 @@ export const architecturePillars: PillarItem[] = z
     {
       key: "what",
       eyebrow: "What",
-      title: "REST API + focused dashboard",
+      title: "Split-domain app & edge API",
       description:
-        "Five protected endpoints backed by Supabase Row Level Security, paired with a fast Next.js dashboard for aliases, expiry rules, QR codes, and stats.",
+        "The Next.js dashboard lives on shrink.praveenyadav.in while the FastAPI redirect and REST API runs on s.praveenyadav.in, isolated by Supabase Row Level Security (RLS).",
     },
     {
       key: "how",

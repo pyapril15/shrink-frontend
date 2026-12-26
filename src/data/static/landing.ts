@@ -36,19 +36,19 @@ export const howItWorksSteps: StepItem[] = z.array(stepItemSchema).parse([
     number: "1",
     title: "Authenticate",
     description:
-      "Sign in via Supabase Auth to receive a short-lived Bearer JWT scoped strictly to your account.",
+      "Sign in with Supabase Auth to receive a short-lived Bearer JWT (JSON Web Token) scoped strictly to your account.",
   },
   {
     number: "2",
     title: "Create a short link",
     description:
-      "Call POST /api/v1/urls or use the dashboard to set a custom alias and optional expiration timestamp.",
+      "Call POST /api/v1/urls or use the dashboard on shrink.praveenyadav.in to assign a custom alias and optional expiry.",
   },
   {
     number: "3",
     title: "Redirect & inspect",
     description:
-      "/{short_code} resolves directly to your destination and logs click events asynchronously for /stats.",
+      "s.praveenyadav.in/{short_code} resolves directly to your destination and logs aggregate click events for /stats.",
   },
 ]);
 
@@ -56,7 +56,7 @@ export const featureCards: FeatureItem[] = z.array(featureItemSchema).parse([
   {
     title: "Custom aliases",
     description:
-      "Readable slugs with instant collision checks and CSPRNG Base-62 fallback when omitted.",
+      "Readable slugs with instant collision checks and a CSPRNG (cryptographically secure) Base-62 fallback when omitted.",
     iconPath:
       "M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244",
   },
