@@ -21,6 +21,10 @@ export function ErrorBanner({ error, onDismiss, onRetry }: ErrorBannerProps) {
         : "Something went wrong. Please try again.";
   const code = isApiError ? error.code : null;
   const requestId = isApiError && error.requestId ? error.requestId : null;
+  const retryAfterSeconds =
+    isApiError && error.retryAfterSeconds !== null
+      ? error.retryAfterSeconds
+      : null;
 
   return (
     <div
@@ -31,9 +35,12 @@ export function ErrorBanner({ error, onDismiss, onRetry }: ErrorBannerProps) {
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
         <div className="min-w-0 space-y-1">
           <p className="font-medium leading-snug">{message}</p>
-          {(code || requestId) && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-red-700/80 dark:text-red-300/80">
+          {(code || requestId || retryAfterSeconds !== null) && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-red-700/80 dark:text-red-300/80">
               {code && <span>code: {code}</span>}
+              {retryAfterSeconds !== null && (
+                <span>retry_after: {retryAfterSeconds}s</span>
+              )}
               {requestId && <span>request_id: {requestId}</span>}
             </div>
           )}

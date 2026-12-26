@@ -109,6 +109,23 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function redirectToLoginOnUnauthorized(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  const currentPath = window.location.pathname;
+  if (currentPath.startsWith("/login")) {
+    return;
+  }
+  const safeNextPath =
+    currentPath.startsWith("/") && !currentPath.startsWith("//")
+      ? currentPath
+      : "/dashboard";
+  const loginUrl = new URL("/login", window.location.origin);
+  loginUrl.searchParams.set("next", safeNextPath);
+  window.location.assign(loginUrl.toString());
+}
+
 async function getAccessToken(): Promise<string> {
   const supabase = createSupabaseBrowserClient();
   const {
@@ -117,14 +134,16 @@ async function getAccessToken(): Promise<string> {
   } = await supabase.auth.getSession();
 
   if (error) {
+    redirectToLoginOnUnauthorized();
     throw new ShrinkApiError({
-      message: error.message || "Unable to verify your authentication session.",
+      message: "Unable to verify your authentication session. Please sign in again.",
       status: 401,
       code: "AUTH_SESSION_ERROR",
     });
   }
 
   if (!session?.access_token) {
+    redirectToLoginOnUnauthorized();
     throw new ShrinkApiError({
       message: "Your session has expired. Please sign in again.",
       status: 401,
@@ -184,6 +203,10 @@ export async function requestJson<TResponse>(
   }
 
   if (!response.ok) {
+    if (response.status === 401) {
+      redirectToLoginOnUnauthorized();
+    }
+
     const retryAfterSeconds = parseRetryAfterHeader(
       response.headers.get("retry-after")
     );
